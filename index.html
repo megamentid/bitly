@@ -71,6 +71,10 @@ button{
     color:#555;
 }
 </style>
+
+<!-- Konfetti könyvtár -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
 </head>
 <body>
 
@@ -125,6 +129,24 @@ function startProcess(){
 
 function revealWithCountdown(){
     document.getElementById("final").classList.remove("hidden");
+
+    // 🎊 Konfetti indul 3 másodpercig
+    var duration = 3 * 1000;
+    var animationEnd = Date.now() + duration;
+    var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 9999 };
+
+    function randomConfetti(){
+        confetti(Object.assign({}, defaults, {
+            particleCount: 5,
+            origin: { x: Math.random(), y: Math.random() - 0.2 }
+        }));
+        if (Date.now() < animationEnd) {
+            requestAnimationFrame(randomConfetti);
+        }
+    }
+    randomConfetti();
+
+    // ⏳ Visszaszámláló a letöltő gombhoz
     let timeLeft = 5;
     let timerEl = document.getElementById("countdown");
     let countdown = setInterval(() => {
@@ -145,4 +167,5 @@ function revealWithCountdown(){
 
 </body>
 </html>
+
 
