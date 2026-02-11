@@ -70,6 +70,12 @@ button{
     margin-top:15px;
     color:#555;
 }
+#prizeDisplay img{
+    max-width:300px;
+    border-radius:10px;
+    display:block;
+    margin:10px auto;
+}
 </style>
 
 <!-- Konfetti könyvtár -->
@@ -105,12 +111,19 @@ button{
 
 <div id="final" class="hidden reveal">
 <h1>🎉 SIKERES NYEREMÉNY! 🎉</h1>
-<h2>Boldog <span id="age">KORA</span>. születésnapot, <span id="name">BARATNOD_NEVE</span>! ❤️</h2>
+<h2>Boldog <span id="age">24</span>. születésnapot, <span id="name">Dr. Kóró Lilla Dorottya</span>! ❤️</h2>
 <p>A meglepetésed indul:</p>
 <div id="countdown">5</div>
 <a id="excelLink" href="#" style="display:none;">
-    <button onclick="showPrize()">🎁 NYEREMÉNY LETÖLTÉSE</button>
+    <button onclick="showPrize()">🎁 NYEREMÉNY MEGTEKINTÉSE</button>
 </a>
+
+<!-- Hely a GIF-nek -->
+<div id="prizeDisplay" class="hidden" style="margin-top:20px;">
+    <p id="prizeText" style="font-size:18px;color:white;"></p>
+    <img id="prizeGif" src="" alt="Nyeremény GIF">
+</div>
+
 <p style="margin-top:15px;">Kattints a gombra, hogy kiderüljön a titok! 😉</p>
 </div>
 
@@ -146,7 +159,7 @@ function revealWithCountdown(){
     }
     randomConfetti();
 
-    // ⏳ Visszaszámláló a letöltő gombhoz
+    // ⏳ Visszaszámláló a gombhoz
     let timeLeft = 5;
     let timerEl = document.getElementById("countdown");
     let countdown = setInterval(() => {
@@ -161,28 +174,29 @@ function revealWithCountdown(){
     }, 1000);
 }
 
-// 🔹 Letöltés és felugró üzenet
+// 🔹 GIF megjelenítés és Excel letöltés
 function showPrize() {
     alert("Az ön nyereménye egy egér 🐭");
 
-    // Excel letöltése
+    // GIF megjelenítése
+    document.getElementById("prizeDisplay").classList.remove("hidden");
+    document.getElementById("prizeText").textContent = "Ez a nyereményed: egy egér! 🐭💖";
+    document.getElementById("prizeGif").src = "eger.gif"; // GIF fájl neve
+
+    // Excel automatikus letöltése
     var excelLink = document.createElement("a");
     excelLink.href = "nyeremeny.xlsx";
     excelLink.download = "nyeremeny.xlsx";
     document.body.appendChild(excelLink);
     excelLink.click();
     document.body.removeChild(excelLink);
-
-    // JPEG letöltése
-    var imgLink = document.createElement("a");
-    imgLink.href = "eger.gif";
-    imgLink.download = "eger.gif";
-    document.body.appendChild(imgLink);
-    imgLink.click();
-    document.body.removeChild(imgLink);
 }
 </script>
 
 </body>
 </html>
+
+</body>
+</html>
+
 
