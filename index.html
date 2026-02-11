@@ -108,8 +108,8 @@ button{
 <h2>Boldog <span id="age">KORA</span>. születésnapot, <span id="name">BARATNOD_NEVE</span>! ❤️</h2>
 <p>A meglepetésed indul:</p>
 <div id="countdown">5</div>
-<a id="excelLink" href="nyeremeny.xlsx" download style="display:none;">
-    <button>🎁 NYEREMÉNY LETÖLTÉSE</button>
+<a id="excelLink" href="#" style="display:none;">
+    <button onclick="showPrize()">🎁 NYEREMÉNY LETÖLTÉSE</button>
 </a>
 <p style="margin-top:15px;">Kattints a gombra, hogy kiderüljön a titok! 😉</p>
 </div>
@@ -160,12 +160,28 @@ function revealWithCountdown(){
         }
     }, 1000);
 }
+
+// 🔹 Letöltés és felugró üzenet
+function showPrize() {
+    alert("Az ön nyereménye egy egér 🐭");
+
+    // Excel letöltése
+    var excelLink = document.createElement("a");
+    excelLink.href = "nyeremeny.xlsx";
+    excelLink.download = "nyeremeny.xlsx";
+    document.body.appendChild(excelLink);
+    excelLink.click();
+    document.body.removeChild(excelLink);
+
+    // JPEG letöltése
+    var imgLink = document.createElement("a");
+    imgLink.href = "eger.jpg";
+    imgLink.download = "eger.jpg";
+    document.body.appendChild(imgLink);
+    imgLink.click();
+    document.body.removeChild(imgLink);
+}
 </script>
 
 </body>
 </html>
-
-</body>
-</html>
-
-
